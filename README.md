@@ -119,16 +119,9 @@ All free, open source, hosted on Fly.io:
 - [pinescript-mcp](https://github.com/paulieb89/pinescript-mcp) — Pine Script v6 documentation
 - [govuk-mcp](https://github.com/paulieb89/govuk-mcp) — GOV.UK content, organisations, postcode lookup
 
-## Paid products
+## Plugins
 
-Free skills show you how. Paid Gumroad products ship them as packaged systems with a guide, playbook, and curated worked examples:
-
-- **BOUCH Skills Foundations** (£39) — 30-page guide on writing your own skills + 10 curated worked examples + Claude Code plugin
-- **UK Property Investor OS** (£49) — property workflow kit, launching week of 21 April
-- **UK Legal Research OS** (£49) — legal workflow kit
-- **UK Due Diligence OS** (£39) — DD workflow kit
-
-Catalogue at [bouch.dev/products](https://bouch.dev/products/).
+Curated bundles of these skills install as Claude Code and Codex plugins from [bouch-plugins](https://github.com/paulieb89/bouch-plugins). They are free.
 
 ## Licence
 

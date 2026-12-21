@@ -184,7 +184,9 @@ On claude.ai, MCP servers are called **Connectors**. Connecting one takes 30 sec
 | Name | property |
 | URL | `https://property-shared.fly.dev/mcp` |
 
-Once connected, Claude can use all the tools that server exposes: comparable sales, EPC lookups, rental analysis, stamp duty calculations, yield estimates.
+Once connected, Claude can use all the tools that server exposes: comparable sales, EPC lookups and stamp duty calculations.
+
+> **Note (December 2026):** the free property server no longer serves listing, rental or yield tools, because they relied on portal data BOUCH is not licensed to reuse. Those tools now return an authentication error. The rental and listing steps in this guide's examples still show the skill-writing patterns, but they need an authorised data source to run.
 
 **Example: connecting UK Legal Tools**
 
@@ -384,7 +386,7 @@ UK example: the property-report skill follows this chain:
 1. Pull comparable sales (gets the median price)
 2. Pass median price into rental analysis (calculates yield)
 3. Pass purchase price into stamp duty (calculates SDLT)
-4. Pull current Rightmove listings (market context)
+4. Pull current listings for market context (needs an authorised listing source)
 5. Synthesise everything into a structured report
 
 The key design detail is **explicit data handoffs** between steps. Here is what this looks like in the actual SKILL.md:
@@ -757,33 +759,28 @@ All of these are live, free, and maintained. Connect them as custom connectors i
 
 | Server | URL | What it does |
 |--------|-----|-------------|
-| UK Property | `https://property-shared.fly.dev/mcp` | Comparable sales, EPC data, yield calculations, Rightmove listings |
+| UK Property | `https://property-shared.fly.dev/mcp` | Land Registry comparable sales, EPC data, stamp duty |
 | UK Legal Tools | `https://uk-legal-mcp.fly.dev/mcp` | Legislation, case law, Hansard, parliamentary bills, HMRC guidance |
 | UK Due Diligence | `https://uk-due-diligence-mcp.fly.dev/mcp` | Companies House, Charity Commission, Land Registry, Gazette, VAT |
-| P6 Schedule (pyp6xer) | `https://pyp6xer-mcp.fly.dev/mcp` | Primavera P6 XER analysis, critical path, earned value, health checks |
 | PineScript | `https://pinescript-mcp.fly.dev/mcp` | TradingView Pine Script v6 documentation and linting |
 
 New tools and servers are added regularly. Star or follow the repos below to get notified.
 
 **Stay connected:**
 
-- [bouch.dev/tools](https://bouch.dev/tools/) -- full catalogue of free skills and MCP servers
-- [bouch-mcp-skills on GitHub](https://github.com/paulieb89/bouch-mcp-skills) -- standalone skills for UK business use
-- [bouch-mcp-skills on GitHub](https://github.com/paulieb89/bouch-mcp-skills) -- MCP-connected skills for property, legal, and project management
+- [bouch.dev](https://www.bouch.dev/) -- BOUCH's MCP servers, with install instructions
+- [bouch-mcp-skills on GitHub](https://github.com/paulieb89/bouch-mcp-skills) -- standalone and MCP-connected skills for UK business use
+- [bouch-plugins on GitHub](https://github.com/paulieb89/bouch-plugins) -- installable Claude Code and Codex plugins, including the skills from this guide
 - [LinkedIn](https://linkedin.com/in/paulbouch) -- updates, new tools, and the occasional useful post
 - [GitHub: paulieb89](https://github.com/paulieb89) -- follow for new repos and releases
 
-**Want help building skills for your team?**
+**Need help applying AI to your business?**
 
-This guide gives you everything you need to build your own. If you would rather have someone do it with you, or for you, that is what BOUCH does.
+BOUCH helps businesses identify practical opportunities for AI, improve existing processes and implement solutions using appropriate tools, automation and agents.
 
-- [Free self-service audit](https://bouch.dev/audit/) -- seven questions, five minutes, a clear picture of where you are with AI
-- [In-person workflow audit](https://bouch.dev/services/) -- £349, half a day on-site, leave with a prioritised action plan
-- [Remote workflow audit](https://bouch.dev/services/) -- £249, same depth, done over video call
+Our services include business discovery, workflow assessments, implementation, training and ongoing support.
 
-No obligation beyond the audit. If it makes sense to keep going, we talk about training or build work. If not, you still walk away with a plan.
-
-paul@bouch.dev | 07711 822 499
+Contact paul@bouch.dev to discuss your requirements.
 
 ---
 
@@ -825,14 +822,12 @@ These are publicly accessible MCP servers built for UK-specific domains. Connect
 |---|---|
 | **URL** | `https://property-shared.fly.dev/mcp` |
 | **Docs** | `https://property-shared.fly.dev/docs` |
-| **What it does** | UK property data: Land Registry comparables, EPC certificates, Rightmove listings, rental analysis, stamp duty, yield calculations |
+| **What it does** | UK property data: Land Registry comparables, EPC certificates, stamp duty. Listing, rental and yield tools are disabled until an authorised data source is in place |
 
 **Example tools:**
 - `property_comps` -- comparable sales with EPC enrichment for any UK postcode
 - `property_epc` -- energy performance certificate data for a specific address
-- `rental_analysis` -- rental market aggregates with yield calculation
 - `stamp_duty` -- SDLT calculation for primary or additional property
-- `rightmove_search` -- current Rightmove listings (buy or rent)
 
 **What you get back (abbreviated):**
 

@@ -18,18 +18,15 @@ Guide documents are licensed under [CC BY-NC 4.0](https://creativecommons.org/li
 
 Repository code (plugins, skills, scripts) is separately MIT-licensed — see LICENSE files at the repo root and inside each plugin.
 
-## The paid version — Foundations £39
+## Installable skills
 
-This guide is the on-ramp. The £39 [BOUCH Skills Foundations](https://bouch.gumroad.com/l/skills-foundations) bundle adds:
+The skills described in this guide are also available free as the `foundations` plugin in the [bouch-plugins](https://github.com/paulieb89/bouch-plugins) marketplace:
 
-- The `foundations` Claude Code plugin (one-command install via `/plugin marketplace add paulieb89/bouch-plugins`)
-- 10 curated skills hand-assembled from real client work
-- `.mcp.json` pre-configured to connect Ledgerhall (UK property + legal + due diligence)
-- Fallback markdown zip for claude.ai users who cannot install plugins
-- Lifetime updates
-
-If you want the practical guide only, take this folder. If you want the curated integration experience with real UK register data wired up, buy Foundations.
+```
+/plugin marketplace add paulieb89/bouch-plugins
+/plugin install foundations@bouch-plugins
+```
 
 ## Who wrote this
 
-Paul Boucherat / BOUCH — AI consulting for UK SMBs. bouch.dev.
+Paul Boucherat / BOUCH. Contact paul@bouch.dev.
